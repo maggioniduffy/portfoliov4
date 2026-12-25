@@ -1,0 +1,533 @@
+{
+  "common": {
+    "name": "Faustino Maggioni Duffy",
+    "brand": "Maggioni Duffy",
+    "brandLabel": "Maggioni Duffy, choose a portfolio",
+    "geospatial": "Geospatial",
+    "software": "Software",
+    "portfolios": "Portfolios",
+    "contact": "Contact",
+    "emailMe": "Email me",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Select the address above",
+    "code": "Code on GitHub",
+    "work": "Work",
+    "study": "Study",
+    "pauseMotion": "Pause motion",
+    "playMotion": "Play motion",
+    "language": "Language",
+    "nav": "Main",
+    "otherLanguage": "Español",
+    "caseStudy": "Case study",
+    "timeline": "Career and education timeline",
+    "previousRole": "Previous role",
+    "nextRole": "Next role",
+    "notFoundTitle": "Page not found.",
+    "notFoundCta": "Choose a portfolio",
+    "skip": "Skip to the content",
+    "watchDemo": "Watch demo"
+  },
+  "welcome": {
+    "subtitle": "Developer in Córdoba, Argentina. Two kinds of work, two portfolios.",
+    "geoText": "Maps and data pipelines for river basins, rainfall, floods and fire.",
+    "geoCta": "Enter geospatial",
+    "softwareText": "Web and mobile products, from the database to the app stores.",
+    "softwareCta": "Enter software"
+  },
+  "geo": {
+    "skip": "Skip to the projects",
+    "nav": {
+      "projects": "Projects",
+      "path": "Path"
+    },
+    "pause": "Pause wind & water",
+    "play": "Play wind & water",
+    "hero": {
+      "role": "Geodata & geospatial developer",
+      "title": "Argentina’s rivers, rain and fire, rendered as data.",
+      "lead": "I build map products end to end: GDAL and DuckDB pipelines that validate every step, PMTiles on static hosting, MapLibre GL on the front. 3+ years shipping TypeScript, from Neuquén to Córdoba, open to remote roles.",
+      "cta": "See the projects"
+    },
+    "intro": {
+      "label": "Four projects",
+      "title": "Basins, rainfall, floods and fire.",
+      "body": "Four projects, four different subjects: a river basin explorer, a rainfall dashboard, a flood simulator and a fire hotspot calendar. For each one I built the data work behind it and the page people use.",
+      "view": "Argentina"
+    },
+    "neuquen": {
+      "label": "Neuquén · 2019–2023",
+      "title": "Neuquén is where I started building software.",
+      "body": "I studied programming at Universidad Nacional del Comahue and later taught Databases there as an assistant. The Limay and the Neuquén meet in the same city, and both rivers are now in my projects.",
+      "view": "Neuquén"
+    },
+    "rainfall": {
+      "label": "Río Neuquén · project",
+      "title": "Neuquén Extreme Rainfall Dashboard",
+      "body": "An interactive map of extreme rainfall, river floods and El Niño / La Niña across the province. River and climate data download every day and feed the forecasts.",
+      "tags": [
+        "Daily ingestion",
+        "Forecasts",
+        "Interactive map"
+      ],
+      "cta": "Open the dashboard",
+      "view": "Río Neuquén"
+    },
+    "flowsim": {
+      "label": "From rain to flood · project",
+      "title": "FlowSim: flash floods, simulated in the browser.",
+      "body": "A 2D shallow-water solver that runs on WebGPU, with a CPU version to check it. It is verified against analytic cases such as dam breaks. Validation on real sites is still pending.",
+      "tags": [
+        "WebGPU",
+        "TypeScript",
+        "Shallow-water equations",
+        "Vitest",
+        "Playwright"
+      ],
+      "cta": "Open the viewer",
+      "view": "Neuquén headwaters"
+    },
+    "basin": {
+      "label": "Confluencia · 38.97°S 68.06°W",
+      "title": "Basin Explorer: two rivers in, one dataset out.",
+      "body": "A satellite explorer of Argentine river basins. The TypeScript, DuckDB and GDAL pipeline writes a validation report at every step.",
+      "reaches": "Río Negro reaches",
+      "subbasins": "Sub-basins",
+      "search": "You can search in plain language. The model picks rivers and measures, and every number comes from the data.",
+      "cta": "Explore the basins",
+      "view": "Confluencia"
+    },
+    "cordoba": {
+      "label": "Córdoba · 2023–now",
+      "title": "Five rivers and a salt lake, on the same code.",
+      "body": "Basin Explorer’s second region: Ríos Primero to Quinto and Mar Chiquita, run through the same validated pipeline. Córdoba is also where I study Environmental Engineering at Universidad Nacional de Córdoba.",
+      "cta": "See Córdoba’s basins",
+      "view": "Córdoba basins"
+    },
+    "fire": {
+      "label": "The whole country · NASA Space Apps 2026",
+      "title": "Argentina Fire Hotspot Calendar",
+      "body": "Built at the Córdoba location for the CONAE challenge: a hotspot calendar with an anomaly dashboard and downloadable data, integrating two NASA satellite sensors with automated updates.",
+      "tags": [
+        "Satellite data",
+        "Anomalies",
+        "Open downloads"
+      ],
+      "cta": "Open the calendar",
+      "view": "Fire hotspot pattern"
+    },
+    "other": {
+      "label": "Beyond the map",
+      "title": "I also build web and mobile apps.",
+      "body": "My software work has its own portfolio. It opens with KKApp, a restroom finder I built as sole developer and released on the web, iOS and Android.",
+      "cta": "See the software portfolio",
+      "view": "South America"
+    },
+    "path": {
+      "title": "The path so far.",
+      "view": "The path"
+    },
+    "tools": {
+      "title": "The tools I map with.",
+      "geospatial": "Geospatial",
+      "data": "Data",
+      "web": "Web",
+      "delivery": "Delivery",
+      "view": "Field kit"
+    },
+    "contact": {
+      "title": "Need a map built?",
+      "body": "I’m open to remote geodata and geospatial roles, in English or Spanish.",
+      "softwareLink": "Software portfolio"
+    },
+    "footer": "Land and borders: Natural Earth. Rivers simplified; relief, wind, cyclones and fire patterns are illustrative.",
+    "shots": {
+      "rainfall": "Open the Neuquén Extreme Rainfall Dashboard",
+      "flowsim": "Open FlowSim",
+      "basin": "Open Basin Explorer",
+      "fire": "Open the Argentina Fire Hotspot Calendar"
+    },
+    "place": "Córdoba, Argentina"
+  },
+  "software": {
+    "nav": {
+      "work": "Work",
+      "career": "Career"
+    },
+    "hero": {
+      "role": "full-stack developer",
+      "title": "From schema to app store.",
+      "lead": "I design, build and launch web and mobile products end to end. Open to freelance projects and remote roles from Córdoba, Argentina.",
+      "cta": "See the work"
+    },
+    "how": {
+      "label": "How I work",
+      "title": "Every layer, one developer.",
+      "body": "I can take a product through all five. On KKApp, the first project below, I did.",
+      "layers": [
+        {
+          "name": "Schema",
+          "text": "Data modeling in PostgreSQL."
+        },
+        {
+          "name": "Auth",
+          "text": "Sign-in, roles and moderation."
+        },
+        {
+          "name": "API",
+          "text": "Services in NestJS and Node.js."
+        },
+        {
+          "name": "Interface",
+          "text": "React and Next.js on the web, plus iOS and Android."
+        },
+        {
+          "name": "Deploy",
+          "text": "Vercel, Docker, AWS and both app stores."
+        }
+      ]
+    },
+    "kkapp": {
+      "label": "Web, iOS and Android",
+      "title": "KKApp finds you a restroom.",
+      "body": "People add public restrooms with hours, costs and photos, and moderators review them. I designed and built it as sole developer, from the data model to both app stores.",
+      "quote": "Working with Faustino was an excellent experience. He understood our needs from day one and the result exceeded our expectations.",
+      "quoteBy": "Fernando Garriga, owner of KKApp",
+      "web": "Web",
+      "code": "Code"
+    },
+    "thingteca": {
+      "label": "Productivity",
+      "title": "Thingteca keeps what you save.",
+      "body": "Links, files and notes, sorted by format and grouped in collections. Browse them as a grid, a list or a free canvas. It installs like an app and works without an account.",
+      "cta": "Open Thingteca"
+    },
+    "colchoncito": {
+      "label": "Personal finance",
+      "title": "Colchoncito tracks pesos and dollars.",
+      "body": "A personal finance tracker for Argentina, where people manage money in two currencies. It replaces the spreadsheet.",
+      "cta": "Open Colchoncito"
+    },
+    "maps": {
+      "label": "Geospatial",
+      "title": "I also build maps.",
+      "body": "River basins, rainfall, floods and fire. That work has its own portfolio.",
+      "cta": "See the geospatial portfolio"
+    },
+    "career": {
+      "title": "Work and study since 2019.",
+      "today": "today"
+    },
+    "stack": {
+      "label": "Stack",
+      "title": "The tools I build with.",
+      "certified": "Certified",
+      "certifiedText": "Professional App Development at Coderhouse. React Native at Patagonian Tech."
+    },
+    "contact": {
+      "title": "Tell me what you’re building."
+    },
+    "skip": "Skip to the work",
+    "shots": {
+      "kkapp": "Open KKApp",
+      "thingteca": "Open Thingteca",
+      "colchoncito": "Open Colchoncito"
+    },
+    "alt": {
+      "kkFilters": "KKApp filters by type and price",
+      "kkMap": "KKApp map with clustered pins",
+      "kkSpot": "KKApp detail page for one restroom",
+      "thingteca": "Thingteca cover: save anything, find it again",
+      "colchoncito": "Colchoncito cover: your finances in pesos and dollars, without spreadsheets"
+    },
+    "stackGroups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "delivery": "Delivery"
+    }
+  },
+  "roles": {
+    "uncoma": {
+      "title": "Analista Programador Universitario",
+      "org": "Universidad Nacional del Comahue, 2019 to 2022",
+      "text": "A university degree in programming, in Neuquén."
+    },
+    "patagonian": {
+      "title": "Software Developer, NEST Program",
+      "org": "Patagonian Tech, Nov 2021 to Jan 2022",
+      "text": "Automated QA for the IDB website with Playwright and Cucumber. Built reusable NestJS, PostgreSQL, AWS and Docker modules."
+    },
+    "ensolvers": {
+      "title": "Trainee Software Engineer",
+      "org": "Ensolvers, remote, Jun to Aug 2022",
+      "text": "Backend work in Java and frontend features in React."
+    },
+    "itba": {
+      "title": "Software, scholarship semester",
+      "org": "ITBA, 2022",
+      "text": "One semester on a scholarship."
+    },
+    "teaching": {
+      "title": "Teaching Assistant, Databases",
+      "org": "Universidad Nacional del Comahue, Aug 2022 to Feb 2023",
+      "text": "Relational algebra, SQL and DBMS fundamentals. Graded exams and gave individual feedback."
+    },
+    "scale": {
+      "title": "Software Developer for AI Training",
+      "org": "Scale AI, remote, May 2023 to Feb 2024",
+      "text": "Evaluated and corrected AI-generated Python, SQL, Java, Go and HTML for LLM training pipelines."
+    },
+    "unc": {
+      "title": "Environmental Engineering, in progress",
+      "org": "Universidad Nacional de Córdoba, since 2023",
+      "text": "Studying alongside freelance work."
+    },
+    "freelance": {
+      "title": "Freelance Full-Stack Developer",
+      "org": "Independent, since May 2025",
+      "text": "Built and launched KKApp as sole developer: data model, authentication, UX and releases on web, iOS and Android."
+    },
+    "spaceapps": {
+      "title": "NASA Space Apps Challenge",
+      "org": "Córdoba location, CONAE challenge, 2026",
+      "text": "Built the Argentina Fire Hotspot Calendar with two NASA satellite sensors."
+    }
+  },
+  "caseStudies": {
+    "basinExplorer": {
+      "label": "Case study · Hydrology",
+      "back": "← All projects",
+      "lede": "Satellite explorers of Argentine river basins on a shared codebase: Río Negro (8,016 river reaches, 25 sub-basins) and the Córdoba basins. Custom TypeScript/DuckDB/GDAL data pipeline with automated checks at every step; natural-language search where an LLM picks rivers and metrics but never writes numbers.",
+      "links": {
+        "hub": "Live site",
+        "rionegro": "Río Negro",
+        "cordoba": "Córdoba"
+      },
+      "problem": {
+        "label": "The problem",
+        "title": {
+          "pre": "Values with a ",
+          "em": "source."
+        },
+        "body": [
+          "Explore river basins on satellite imagery, with every value traceable to its source.",
+          "Tap a river, a reach or a sub-basin to open a panel with its metrics. The Río Negro explorer covers 8,016 river reaches and 25 sub-basins."
+        ]
+      },
+      "architecture": {
+        "label": "Architecture",
+        "title": {
+          "pre": "No separate ",
+          "em": "backend."
+        },
+        "intro": "Geometry and metadata live apart and meet on a feature id. This is the path of a click on the map:",
+        "flow": [
+          {
+            "name": "Static PMTiles",
+            "desc": "River and basin geometry is served as static PMTiles vector tiles, which the browser reads with HTTP range requests."
+          },
+          {
+            "name": "Feature id",
+            "desc": "Every feature in the tiles carries an id that matches a document in MongoDB, so a click knows exactly what to fetch."
+          },
+          {
+            "name": "CDN-cached route handlers",
+            "desc": "The click reaches Next.js route handlers whose responses are cached on a CDN."
+          },
+          {
+            "name": "Read-only MongoDB",
+            "desc": "Metadata lives in MongoDB and is read only from Server Components and Route Handlers, through a read-only database user."
+          }
+        ],
+        "outro": "There is no separate backend: the Next.js app is the whole stack."
+      },
+      "pipeline": {
+        "label": "Data pipeline",
+        "title": {
+          "pre": "Checked at every ",
+          "em": "step."
+        },
+        "body": [
+          "The data is built by a pipeline of TypeScript steps that run DuckDB and tippecanoe.",
+          "Each step writes a report.json and runs automated checks."
+        ]
+      },
+      "guardrail": {
+        "label": "LLM search",
+        "title": {
+          "pre": "The model never writes ",
+          "em": "numbers."
+        },
+        "body": [
+          "A natural-language ask box answers questions like “Which is longer, Caleufú or Agrio?”.",
+          "The LLM only picks the rivers and the measure. The values in the answer are read from the data and shown with their source and, where they apply, the caveats on modeled data."
+        ]
+      },
+      "regions": {
+        "label": "Multi-region",
+        "title": {
+          "pre": "One codebase, many ",
+          "em": "basins."
+        },
+        "body": [
+          "Each region is its own explorer on a shared codebase: Río Negro at /rionegro and the Córdoba basins at /cordoba.",
+          "Regions are declared in a registry with their own config, messages and content, and share every component."
+        ]
+      },
+      "stack": {
+        "label": "Stack",
+        "title": {
+          "pre": "What it's ",
+          "em": "built with."
+        },
+        "core": "Core stack",
+        "also": "Also"
+      }
+    },
+    "fireCalendar": {
+      "label": "Case study · Remote sensing",
+      "back": "← All projects",
+      "lede": "A harmonized MODIS + VIIRS fire calendar for Argentina, 2000 to today. Submitted to CONAE's challenge “Harmonization of MODIS and VIIRS Hot Spots” at NASA Space Apps Challenge 2026 (Córdoba venue), November 2026.",
+      "imageAlt": "Fire Calendar showing Córdoba: hot-spot map, key figures and a year-by-month fire calendar with an ENSO row",
+      "links": {
+        "live": "Live site",
+        "challenge": "NASA Space Apps Challenge"
+      },
+      "highlights": {
+        "label": "Highlights",
+        "title": {
+          "pre": "In ",
+          "em": "short."
+        },
+        "body": [
+          "Turned two incompatible NASA satellite fire records into one 2000–2026 series with calibrated uncertainty.",
+          "Validated with pre-registered rules: 10 % block-year error, 80.6 % coverage for an 80 % band.",
+          "Tested gradient boosting against a simple baseline and shipped the baseline when ML did not win.",
+          "Published a bilingual, accessible fire calendar for every province and department of Argentina."
+        ]
+      },
+      "problem": {
+        "label": "The problem",
+        "title": {
+          "pre": "One record, two ",
+          "em": "sensors."
+        },
+        "body": [
+          "Over Argentina, VIIRS S-NPP (375 m) reports about 3.3× more hot spots than MODIS (1 km), from February 2012 to December 2025.",
+          "A record that switches sensors jumps with no change in fire, and MODIS is being retired. S-NPP stopped in FIRMS on 2 November 2026."
+        ]
+      },
+      "approach": {
+        "label": "Approach",
+        "title": {
+          "pre": "One factor, ",
+          "em": "shrunk."
+        },
+        "intro": "A Python pipeline brings each satellite's hot spots onto a common scale, with explicit uncertainty. This is how the series is built:",
+        "flow": [
+          {
+            "name": "FIRMS data",
+            "desc": "A Python pipeline over the FIRMS per-country files and area API, filtered and gridded at 0.1° per satellite."
+          },
+          {
+            "name": "Scale factor",
+            "desc": "One scale factor per 2.5° block, month and day/night, shrunk toward the national factor."
+          },
+          {
+            "name": "Uncertainty bands",
+            "desc": "80 % conformal uncertainty bands for every value."
+          },
+          {
+            "name": "Two scales",
+            "desc": "Output comes in two scales, MODIS-equivalent and VIIRS-equivalent."
+          },
+          {
+            "name": "Satellite continuity",
+            "desc": "NOAA-20 and NOAA-21 carry the series after S-NPP and MODIS."
+          },
+          {
+            "name": "Frozen calibration",
+            "desc": "Calibration is frozen and checksummed, and near-real-time months are marked provisional."
+          }
+        ],
+        "outro": "The result is one comparable series from 2000 onward, instead of two records that cannot be joined."
+      },
+      "validation": {
+        "label": "Validation",
+        "title": {
+          "pre": "Rules set ",
+          "em": "first."
+        },
+        "body": [
+          "The rules were fixed before each run. Block-year error (WAPE) came out at 10.1 % and 10.6 % with leave-one-year-out, 2012–2025.",
+          "Coverage was 80.6 % for a nominal 80 % band. With MODIS switched off in a simulation, the error was 12.3 %. A quantile-matching baseline lost in both directions."
+        ]
+      },
+      "ml": {
+        "label": "Machine learning",
+        "title": {
+          "pre": "The simple factor ",
+          "em": "won."
+        },
+        "body": [
+          "I tested LightGBM with FRP, a 3×3 neighbourhood count, day/night share and month against the simple factor.",
+          "It came close toward MODIS (15.9 % vs 17.2 %) but failed the bias rule, so the simple factor ships."
+        ]
+      },
+      "product": {
+        "label": "Product",
+        "title": {
+          "pre": "A calendar, not an ",
+          "em": "alarm."
+        },
+        "body": [
+          "A static web app for 513 areas (24 provinces, 489 departments): a year × month calendar, anomalies, an ENSO phase row (shown as an association, not a cause), a hot-spot map and CSV download.",
+          "It is bilingual, Spanish and English, with light and dark themes and accessibility tested in CI. It is retrospective, not an alert or forecasting system."
+        ]
+      },
+      "role": {
+        "label": "My role",
+        "title": {
+          "pre": "One author, one ",
+          "em": "assistant."
+        },
+        "body": [
+          "Solo author: problem framing, method, validation design, data pipeline, web app and deployment.",
+          "Built with an AI coding assistant (Claude Code), with me planning and validating each step.",
+          "Submitted to the CONAE challenge at NASA Space Apps Challenge 2026, Córdoba venue, November 2026."
+        ]
+      },
+      "stack": {
+        "label": "Stack",
+        "title": {
+          "pre": "What it's ",
+          "em": "built with."
+        },
+        "core": "Core",
+        "also": "Also"
+      }
+    }
+  },
+  "meta": {
+    "welcome": {
+      "title": "Faustino Maggioni Duffy",
+      "description": "Faustino Maggioni Duffy, developer in Córdoba, Argentina. Choose the geospatial or the software portfolio."
+    },
+    "geo": {
+      "title": "Faustino Maggioni Duffy, geospatial developer",
+      "description": "Geospatial developer building map products from river, rain and fire data across Argentina. MapLibre GL, PMTiles, DuckDB, GDAL."
+    },
+    "software": {
+      "title": "Faustino Maggioni Duffy, full-stack developer",
+      "description": "Full-stack developer building web and mobile products end to end with TypeScript, React, Next.js, NestJS and PostgreSQL. Remote from Argentina."
+    },
+    "basin-explorer": {
+      "title": "Basin Explorer, case study · Faustino Maggioni Duffy",
+      "description": "Satellite explorers of Argentine river basins on a shared codebase, with a TypeScript/DuckDB/GDAL data pipeline and natural-language search where an LLM never writes numbers."
+    },
+    "fire-calendar": {
+      "title": "Fire Calendar, case study · Faustino Maggioni Duffy",
+      "description": "A harmonized MODIS + VIIRS fire calendar for Argentina, 2000 to today, built from NASA FIRMS data with uncertainty bands. Submitted to CONAE's challenge at NASA Space Apps Challenge 2026."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./themes.css";
+@import "./shared.css" layer(components);
+@import "./welcome.css" layer(components);
+@import "./geo.css" layer(components);
+@import "./software.css" layer(components);
+@import "./case-study.css" layer(components);
+
+@theme inline {
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* Motion off: by system preference, or by the pause button. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-motion="paused"] {
+  scroll-behavior: auto;
+}
+html[data-motion="paused"] :is(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+}

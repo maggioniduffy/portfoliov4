@@ -1,0 +1,288 @@
+[data-theme="software"] .flow {
+  z-index: 0;
+}
+[data-theme="software"] .scene {
+  z-index: 1;
+}
+[data-theme="software"] :is(.chips, .years, .ring) {
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+}
+[data-theme="software"] .chips li {
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+[data-theme="software"] .ring {
+  font-size: 12px;
+}
+[data-theme="software"] .page-text {
+  max-width: 60ch;
+}
+[data-theme="software"] .rule {
+  height: 14px;
+}
+[data-theme="software"] .rule .run {
+  stroke-width: 2.5;
+  stroke-dasharray: 4 34;
+  animation: software-run 3s linear infinite;
+}
+@keyframes software-run {
+  to {
+    stroke-dashoffset: -152;
+  }
+}
+
+.software-hero {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  padding-block: 110px 84px;
+  pointer-events: none;
+}
+.software-hero .wrap > * {
+  pointer-events: auto;
+  animation: software-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.software-hero .wrap > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+.software-hero .wrap > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+.software-hero .wrap > :nth-child(4) {
+  animation-delay: 0.21s;
+}
+@keyframes software-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.software-hero .who {
+  margin-bottom: 16px;
+  color: var(--mute);
+}
+.software-hero .who b {
+  font-weight: 600;
+  color: var(--tag);
+}
+.software-hero h1 {
+  max-width: 8ch;
+  font-size: clamp(50px, 7.2vw, 106px);
+  font-stretch: 80%;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+:lang(es) .software-hero h1 {
+  max-width: 11ch;
+}
+.software-hero .lead {
+  /* Clear of the stack on narrow laptops. */
+  max-width: min(44ch, 46vw);
+  margin: 24px 0 30px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+/* Project images beside the cards. The box matches the scene the engine draws. */
+.stage {
+  --side: min(45vw, 82vh);
+  position: fixed;
+  z-index: 2;
+  left: calc(min(72%, 100% - var(--side) / 2 - 60px) - var(--side) / 2);
+  top: calc(50vh - var(--side) / 2);
+  width: var(--side);
+  height: var(--side);
+  pointer-events: none;
+}
+.stage > a {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s,
+    visibility 0s 0.22s;
+}
+[data-scene="kkapp"] .stage > .kkapp,
+[data-scene="thingteca"] .stage > .thingteca,
+[data-scene="colchoncito"] .stage > .colchoncito {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.5s 0.42s,
+    visibility 0s 0.42s;
+}
+.stage span {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ink);
+}
+.stage .cover {
+  inset: 23.75% 0;
+}
+.stage .phone {
+  top: 14%;
+  width: 31%;
+  height: 67%;
+  border: 6px solid var(--ink);
+  border-radius: 30px;
+}
+.stage .phone:nth-child(2) {
+  right: 0;
+}
+.stage .phone:nth-child(3) {
+  left: 31.5%;
+  top: 7.5%;
+  width: 37%;
+  height: 80%;
+}
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.stage a:hover img {
+  transform: scale(1.02);
+}
+.inline-shot {
+  display: none;
+}
+
+.layers button {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  width: calc(100% + 24px);
+  margin-inline: -12px;
+  padding: 13px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  transition: background 0.15s;
+}
+.layers b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.layers button:is(:hover, [aria-pressed="true"]) {
+  background: var(--surface-hover);
+}
+.quote {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--surface-hover);
+}
+.quote p {
+  color: var(--ink);
+}
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-style: normal;
+  color: var(--mute);
+}
+
+#career {
+  align-items: flex-end;
+  padding-bottom: 104px;
+}
+[data-theme="software"] .role[data-on] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 8px 48px;
+  min-height: 78px;
+}
+[data-theme="software"] .role b {
+  display: block;
+}
+[data-theme="software"] #contact {
+  align-items: flex-end;
+  padding-bottom: 110px;
+}
+[data-theme="software"] #contact [data-quiet] {
+  pointer-events: auto;
+}
+.software-mail {
+  display: inline-block;
+  margin: 22px 0 30px;
+  font-size: clamp(26px, 4.5vw, 64px);
+  font-weight: 600;
+  font-stretch: 80%;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--accent);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+.software-mail:hover {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 900px) {
+  .software-hero {
+    padding-block: 49vh 40px;
+  }
+  .software-hero .lead {
+    max-width: 44ch;
+    margin: 18px 0 24px;
+    font-size: 18px;
+  }
+  .stage {
+    display: none;
+  }
+  .inline-shot {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .inline-shot.phones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-radius: 0;
+  }
+  .inline-shot.phones img {
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+  }
+  .layers button {
+    grid-template-columns: 82px 1fr;
+  }
+  [data-theme="software"] .chapter {
+    padding-block: 60px 40px;
+  }
+  [data-theme="software"] :is(#how, #maps, #stack, #career, #contact) {
+    align-items: flex-end;
+    padding-top: 47vh;
+  }
+  [data-theme="software"] .role[data-on] {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 600px) {
+  .software-mail {
+    margin-block: 13px 21px;
+    padding-block: 9px;
+  }
+  .software-hero {
+    padding-top: max(48vh, 350px);
+  }
+  /* Keeps "full-stack" on one line. */
+  .software-hero .who {
+    text-wrap: balance;
+  }
+}

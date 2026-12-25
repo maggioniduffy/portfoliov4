@@ -1,0 +1,213 @@
+[data-theme="geo"] .map {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+[data-theme="geo"] .wind {
+  z-index: 0;
+}
+[data-theme="geo"] .globe {
+  z-index: 1;
+}
+[data-theme="geo"] .rule {
+  height: 22px;
+}
+[data-theme="geo"] .rule .run {
+  stroke-width: 2;
+  stroke-dasharray: 2 20;
+  animation: geo-run 2.6s linear infinite;
+}
+@keyframes geo-run {
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+
+.geo-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(100vh, 640px);
+  overflow: hidden;
+}
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.geo-hero .wrap {
+  position: relative;
+  padding-block: 110px 88px;
+  pointer-events: none;
+}
+.geo-hero .enter {
+  animation: geo-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.geo-hero .enter > * {
+  pointer-events: auto;
+}
+@keyframes geo-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.geo-hero h1 {
+  max-width: 13ch;
+  margin: 14px 0 18px;
+  font-size: clamp(44px, 6.4vw, 96px);
+  font-stretch: 80%;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.geo-hero .lead {
+  max-width: 56ch;
+  margin-bottom: 28px;
+}
+
+/* Headings blow in word by word when their section reaches the middle of the screen. */
+.blow .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-26px) skewX(-8deg);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+  transition-delay: calc(var(--i) * 45ms);
+}
+.blow.in .w {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.figures dt {
+  font-size: 14px;
+  color: var(--mute);
+}
+.figures dd {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+/* The role's title sits over the bars and its text under them. */
+[data-theme="geo"] .roles,
+[data-theme="geo"] .role[data-on] {
+  display: contents;
+}
+[data-theme="geo"] .role > div {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+[data-theme="geo"] .role span {
+  font-size: 14px;
+}
+[data-theme="geo"] .ticks {
+  order: 2;
+}
+[data-theme="geo"] .steps {
+  order: 3;
+}
+[data-theme="geo"] .years {
+  order: 3;
+}
+[data-theme="geo"] .role p {
+  order: 4;
+  max-width: 72ch;
+}
+
+[data-theme="geo"] .kit {
+  line-height: 1.25;
+}
+
+.geo-contact {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 69px);
+  padding-block: 120px 72px;
+}
+.geo-contact [data-quiet] {
+  pointer-events: auto;
+}
+.geo-mail {
+  display: inline-block;
+  margin: 26px 0 32px;
+  padding-bottom: 10px;
+  font-size: clamp(26px, 4.6vw, 68px);
+  font-weight: 600;
+  font-stretch: 80%;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 0) 0 100% / 14px 2px repeat-x;
+  animation: geo-under 1.4s linear infinite paused;
+}
+.geo-mail:hover {
+  animation-play-state: running;
+}
+@keyframes geo-under {
+  to {
+    background-position: -14px 100%;
+  }
+}
+.footer {
+  position: relative;
+  z-index: 3;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--mute);
+}
+.footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 300px;
+}
+
+@media (max-width: 900px) {
+  .geo-hero .wrap {
+    /* Clears the globe, whatever the length of the text. */
+    padding-block: calc(27vh + 34vw + 28px) 36px;
+  }
+  [data-theme="geo"] .chapter {
+    align-items: flex-end;
+    padding: 46vh 0 40px;
+  }
+  .geo-contact {
+    padding-top: 50vh;
+  }
+  .footer .wrap {
+    padding-right: var(--gutter);
+  }
+}
+@media (max-width: 600px) {
+  .geo-mail {
+    margin-top: 18px;
+    padding-top: 8px;
+  }
+  .geo-hero .wrap {
+    /* The globe sits lower here, under the two-row header (see engines/geo/globe.ts). */
+    padding-top: calc(max(27vh, 130px + 31vw) + 31vw + 24px);
+  }
+}
