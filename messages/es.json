@@ -198,9 +198,9 @@
     },
     "thingteca": {
       "label": "Productividad",
-      "title": "Thingteca guarda lo que te interesa.",
+      "title": "Cosateca guarda lo que te interesa.",
       "body": "Links, archivos y notas, ordenados por formato y agrupados en colecciones. Los ves en grilla, lista o lienzo libre. Se instala como una app y funciona sin cuenta.",
-      "cta": "Abrir Thingteca"
+      "cta": "Abrir Cosateca"
     },
     "colchoncito": {
       "label": "Finanzas personales",
@@ -230,7 +230,7 @@
     "skip": "Saltar a los proyectos",
     "shots": {
       "kkapp": "Abrir KKApp",
-      "thingteca": "Abrir Thingteca",
+      "thingteca": "Abrir Cosateca",
       "colchoncito": "Abrir Colchoncito"
     },
     "alt": {
