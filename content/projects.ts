@@ -1,9 +1,12 @@
 import type { Locale } from "@/i18n/routing";
 import type { StaticImageData } from "next/image";
 import basin from "@/public/projects/basin.webp";
-import colchoncito from "@/public/projects/colchoncito.webp";
-import fire from "@/public/projects/fire.webp";
-import flowsim from "@/public/projects/flowsim.webp";
+import colchoncitoEn from "@/public/projects/colchoncito-en.webp";
+import colchoncitoEs from "@/public/projects/colchoncito-es.webp";
+import fireEn from "@/public/projects/fire-en.webp";
+import fireEs from "@/public/projects/fire-es.webp";
+import flowsimEn from "@/public/projects/flowsim-en.webp";
+import flowsimEs from "@/public/projects/flowsim-es.webp";
 import kkFilters from "@/public/projects/kk-filters.webp";
 import kkMap from "@/public/projects/kk-map.webp";
 import kkSpot from "@/public/projects/kk-spot.webp";
@@ -25,7 +28,7 @@ export interface GeoChapter {
   href?: ByLocale<string>;
   code?: string;
   caseStudy?: CaseStudySlug;
-  image?: StaticImageData;
+  image?: Record<Locale, StaticImageData>;
   /** Technology names, shown when the copy has no tags of its own. */
   stack?: readonly string[];
 }
@@ -33,19 +36,19 @@ export interface GeoChapter {
 export const GEO_CHAPTERS: readonly GeoChapter[] = [
   { id: "intro" },
   { id: "neuquen" },
-  { id: "rainfall", href: both("https://clima-nqn-web.faustino-maggioni.workers.dev"), image: rainfall },
+  { id: "rainfall", href: both("https://clima-nqn-web.faustino-maggioni.workers.dev"), image: both(rainfall) },
   {
     id: "flowsim",
     href: { en: "https://flowsim-five.vercel.app/viewer?lang=en", es: "https://flowsim-five.vercel.app/viewer?lang=es" },
     code: "https://github.com/maggioniduffy/flowsim",
-    image: flowsim,
+    image: { en: flowsimEn, es: flowsimEs },
   },
   {
     id: "basin",
     href: both("https://basinexplorer.vercel.app/rionegro"),
     code: "https://github.com/maggioniduffy/rionegro-basin-explorer",
     caseStudy: "basin-explorer",
-    image: basin,
+    image: both(basin),
   },
   {
     id: "cordoba",
@@ -57,7 +60,7 @@ export const GEO_CHAPTERS: readonly GeoChapter[] = [
     href: both("https://fire-calendar.pages.dev/"),
     code: "https://github.com/maggioniduffy/fire-calendar",
     caseStudy: "fire-calendar",
-    image: fire,
+    image: { en: fireEn, es: fireEs },
   },
   { id: "other" },
 ];
@@ -93,7 +96,7 @@ export const SOFTWARE_PROJECTS = {
   colchoncito: {
     href: both("https://colchoncito.vercel.app/"),
     code: "https://github.com/maggioniduffy/colchoncito",
-    image: both(colchoncito),
+    image: { en: colchoncitoEn, es: colchoncitoEs },
     stack: ["Next.js", "TypeScript", "Google Auth", "Vercel"],
   },
 } as const;

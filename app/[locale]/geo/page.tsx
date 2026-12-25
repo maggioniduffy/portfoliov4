@@ -86,7 +86,7 @@ export default function GeoPage() {
                 <Label num={String(i + 1).padStart(2, "0")}>{text.label}</Label>
                 <Rule theme="geo" />
                 <Blow>{text.title}</Blow>
-                {url && image && <Shot href={url} image={image} label={copy.shots[id as keyof typeof copy.shots]} />}
+                {url && image && <Shot href={url} image={image[locale]} label={copy.shots[id as keyof typeof copy.shots]} />}
                 <p>{text.body}</p>
                 {id === "basin" && (
                   <>

@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     { source: "/images/cosateca.png", destination: "/projects/thingteca-es.png", permanent: true },
     { source: "/images/fire-calendar:rest(.*)", destination: "/projects/fire-calendar.png", permanent: true },
     { source: "/images/kkapp-:rest(.*)", destination: "/projects/kk-map.webp", permanent: true },
-    { source: "/images/colchoncito.png", destination: "/projects/colchoncito.webp", permanent: true },
+    { source: "/images/colchoncito.png", destination: "/projects/colchoncito-es.webp", permanent: true },
   ],
 };
 
