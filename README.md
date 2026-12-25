@@ -2,7 +2,16 @@
 
 Personal site of Faustino Maggioni Duffy, full-stack software engineer: https://maggioniduffy.com
 
-Bilingual (English / Spanish), light and dark themes, built with Next.js 16 and React 19 with no UI library: plain CSS, a hand-drawn contour background and pointer-driven card effects that switch off for reduced motion and touch screens.
+A welcome screen that leads to two portfolios, one geospatial and one for software, in English and Spanish. Built with Next.js 16, React 19, Tailwind CSS 4 and next-intl. Every page is static, and the backgrounds are drawn on canvas with no animation or map library.
+
+| Route | Page |
+| --- | --- |
+| `/` | Welcome |
+| `/geo` | Geospatial portfolio |
+| `/software` | Software portfolio |
+| `/projects/fire-calendar`, `/projects/basin-explorer` | Case studies |
+
+The same routes under `/es` are in Spanish.
 
 ## Featured projects
 
@@ -16,11 +25,13 @@ Bilingual (English / Spanish), light and dark themes, built with Next.js 16 and 
 
 ## Structure
 
-- `components/`: one component per section (Hero, About, Projects, Experience, Testimonials, Contact)
-- `components/Projects.tsx`: project list (links, stack, media); copy lives in `lib/translations.ts`
-- `lib/translations.ts`: all copy, English and Spanish
-- `app/projects/`: case-study pages
-- `public/images`, `public/videos`: project stills and demos
+- `app/[locale]/`: the pages. `app/og/` draws the Open Graph images
+- `messages/`: all copy, English and Spanish
+- `content/`: links, stacks, roles, and where the map goes in each section
+- `components/`: shared parts, and the parts of each page
+- `engines/`: the canvas scenes, in plain TypeScript. Each one exports `mount(canvas, options)`, which returns `setScene`, `pause`, `resume` and `destroy`
+- `styles/`: one theme per portfolio, as CSS variables, over shared styles
+- `scripts/build-rasters.mjs`: rebuilds the land masks in `engines/rasters/` from Natural Earth
 
 ## Run it
 
@@ -29,4 +40,15 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. `npm run build && npm start` serves the production build.
+Then open http://localhost:3000. `npm run build && npm start` serves the production build. No environment variables are needed.
+
+## Check it
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build && npm run test:e2e
+```
+
+The browser tests need Chromium once: `npx playwright install chromium`.

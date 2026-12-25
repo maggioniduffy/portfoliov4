@@ -1,0 +1,120 @@
+/* The two portfolios share every component. Only these variables differ. */
+[data-theme="geo"] {
+  --bg: #eef1ec;
+  --ink: #1e2b22;
+  --body: #33443a;
+  --mute: #4d5e51;
+  --line: #c9d1c6;
+  --line-hover: #a9b5ac;
+  --accent: #2e6b3f;
+  --accent-hover: #1c4a2b;
+  --tag: #2e6b3f;
+  --focus: #1e2b22;
+  --card: rgba(248, 250, 247, 0.86);
+  --card-blur: blur(10px);
+  --surface: rgba(248, 250, 247, 0.82);
+  --surface-hover: #e3e8e1;
+  --switch: #dfe6dc;
+  --switch-on: #fbfcfa;
+  --switch-hover: #eef2ec;
+  --tick: #8fa39a;
+  --tick-edge: #8fa39a;
+  --tick-hover: #748a80;
+  --chip: transparent;
+  --chip-line: var(--line);
+  --chip-ink: var(--body);
+
+  --gutter: 32px;
+  --card-w: 490px;
+  --card-pad: 32px;
+  --card-gap: 16px;
+  --chapter-pad: 60px;
+  --pill-h: 44px;
+  --pill-x: 18px;
+  --pill-size: 15px;
+  --switch-size: 15px;
+  --brand-size: 18px;
+  --label-size: 14px;
+  --h2-size: clamp(30px, 3vw, 42px);
+  --h2-track: -0.03em;
+  --tick-h: 64px;
+  --tick-radius: 5px;
+  --role-size: 20px;
+  --kit-label: 104px;
+  --kit-label-s: 98px;
+}
+
+[data-theme="software"] {
+  --bg: #eef2ff;
+  --ink: #101b4a;
+  --body: #33407a;
+  --mute: #4e5b91;
+  --line: #c5d0f8;
+  --line-hover: #9fb0f2;
+  --blue: #5170ff;
+  --accent: #3d57e0;
+  --accent-hover: #2a3fb5;
+  --tag: #2a3fb5;
+  --focus: #2a3fb5;
+  --card: rgba(250, 251, 255, 0.92);
+  --card-blur: none;
+  --surface: #fafbff;
+  --surface-hover: #e0e7ff;
+  --switch: #e0e7ff;
+  --switch-on: #fcfdff;
+  --switch-hover: #f1f4ff;
+  --tick: #a9b9fb;
+  --tick-edge: #7f93e8;
+  --tick-hover: #8096f6;
+  --chip: #e0e7ff;
+  --chip-line: transparent;
+  --chip-ink: var(--ink);
+
+  --gutter: 40px;
+  --card-w: 500px;
+  --card-pad: 34px;
+  --card-gap: 18px;
+  --chapter-pad: 96px;
+  --pill-h: 46px;
+  --pill-x: 19px;
+  --pill-size: 16px;
+  --switch-size: 16px;
+  --brand-size: 19px;
+  --label-size: 15px;
+  --h2-size: clamp(32px, 3.2vw, 46px);
+  --h2-track: -0.035em;
+  --tick-h: 72px;
+  --tick-radius: 6px;
+  --role-size: 22px;
+  --kit-label: 110px;
+  --kit-label-s: 86px;
+}
+
+[data-theme="welcome"] {
+  --ink: #1b2620;
+  --focus: #101b4a;
+}
+
+@media (max-width: 900px) {
+  [data-theme="geo"],
+  [data-theme="software"] {
+    --gutter: 20px;
+  }
+  [data-theme="geo"] {
+    --brand-size: 16px;
+    --switch-size: 14px;
+  }
+  [data-theme="software"] {
+    --switch-size: 15px;
+  }
+}
+
+html:has([data-theme="geo"]) {
+  background: #eef1ec;
+}
+html:has([data-theme="software"]) {
+  background: #eef2ff;
+}
+html:has([data-theme="welcome"]) {
+  background: #e6ece3;
+}

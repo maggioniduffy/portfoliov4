@@ -1,0 +1,487 @@
+.page {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.page p {
+  color: var(--body);
+}
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.page h1,
+.page h2 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.page h2 {
+  font-size: var(--h2-size);
+  line-height: 1.04;
+  letter-spacing: var(--h2-track);
+  font-stretch: 84%;
+}
+
+/* Full-screen canvases. 100lvh keeps them from resizing when a phone's address bar hides. */
+.layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* Pills */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--pill-h);
+  padding: 0 var(--pill-x);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--pill-h) / 2);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--pill-size);
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--line-hover);
+}
+.pill:active {
+  transform: scale(0.98);
+}
+.pill.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.pill.solid:hover {
+  background: var(--accent-hover);
+}
+
+/* Header */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+.header > .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-block: 20px;
+}
+.header nav {
+  display: contents;
+}
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: var(--brand-size);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 22px;
+  font-size: var(--switch-size);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+.lang:hover {
+  text-decoration-color: currentColor;
+}
+.switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 25px;
+  background: var(--switch);
+}
+.switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 22px;
+  font-size: var(--switch-size);
+  color: var(--body);
+}
+.switch a:hover {
+  color: var(--ink);
+  background: var(--switch-hover);
+}
+.switch a[aria-current] {
+  background: var(--switch-on);
+  color: var(--ink);
+  font-weight: 600;
+}
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -60px;
+  z-index: 9;
+}
+.skip:focus {
+  top: 20px;
+}
+
+/* Corner: place name and pause */
+.hud {
+  position: fixed;
+  right: 32px;
+  bottom: 24px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.place {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  font-size: 13px;
+  color: var(--mute);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none !important;
+  }
+}
+
+/* Cursor ring */
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ring i {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+@media (pointer: coarse) {
+  .ring {
+    display: none;
+  }
+}
+
+/* Chapters and cards */
+.story {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.chapter {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding-block: var(--chapter-pad);
+}
+.card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  width: min(var(--card-w), 100%);
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+  backdrop-filter: var(--card-blur);
+}
+.card .pills {
+  gap: 8px;
+}
+.card .pill {
+  padding-inline: 17px;
+}
+.card.full {
+  width: 100%;
+}
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-size: var(--label-size);
+  color: var(--mute);
+}
+.label b {
+  font-weight: 600;
+  color: var(--tag);
+}
+.rule {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+}
+.rule path {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.rule .run {
+  stroke: var(--blue, var(--accent));
+}
+.shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  border-radius: 16px;
+  background: var(--ink);
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.shot:hover img {
+  transform: scale(1.02);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips li {
+  padding: 5px 11px;
+  border: 1px solid var(--chip-line);
+  border-radius: 14px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Definition list of tools */
+.kit div {
+  display: grid;
+  grid-template-columns: var(--kit-label) 1fr;
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.kit dt {
+  font-weight: 600;
+}
+.kit dd {
+  color: var(--body);
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.key {
+  display: flex;
+  gap: 18px;
+  font-size: var(--label-size);
+  color: var(--mute);
+}
+.key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border: 2px solid var(--tick);
+  border-radius: 4px;
+  background: var(--tick);
+  vertical-align: -1px;
+}
+.key .study i {
+  border-color: var(--tick-edge);
+  background: none;
+}
+.ticks {
+  display: flex;
+  gap: 6px;
+  height: var(--tick-h);
+}
+.ticks button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 24px;
+  border-radius: 6px;
+}
+.ticks i {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  border: 2px solid var(--tick);
+  border-radius: var(--tick-radius);
+  background: var(--tick);
+  transition:
+    height 0.3s,
+    background 0.2s;
+}
+.ticks .study i {
+  border-color: var(--tick-edge);
+  background: none;
+}
+.ticks button:hover i {
+  border-color: var(--tick-hover);
+  background: var(--tick-hover);
+}
+.ticks .study:hover i {
+  background: var(--surface-hover);
+}
+.ticks button[aria-pressed="true"] i {
+  height: 100%;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.years {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+.steps {
+  display: none;
+}
+.role:not([data-on]) {
+  display: none;
+}
+.role b {
+  font-size: var(--role-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.role span {
+  color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .wide-only {
+    display: none !important;
+  }
+  .hud {
+    position: absolute;
+    inset: 20px 20px auto auto;
+  }
+  .hud .pill {
+    justify-content: center;
+    width: var(--pill-h);
+    padding: 0;
+  }
+  .header > .wrap {
+    padding-right: calc(var(--pill-h) + 30px);
+  }
+  .switch a {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .card {
+    padding: 24px 20px;
+  }
+  .kit div {
+    grid-template-columns: var(--kit-label-s) 1fr;
+  }
+}
+/* Logo, language and pause fill the first row of a phone, so the portfolio switch gets its own. */
+@media (max-width: 600px) {
+  .steps {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .steps .pill {
+    justify-content: center;
+    width: var(--pill-h);
+    padding: 0;
+  }
+  .header > .wrap {
+    flex-wrap: wrap;
+    column-gap: 4px;
+  }
+  .header-end {
+    display: contents;
+  }
+  .switch {
+    order: 1;
+    flex: 0 0 calc(100% + var(--pill-h) + 10px);
+  }
+  .switch a {
+    flex: 1;
+  }
+  .lang {
+    margin-right: -6px;
+  }
+}
+@media (max-width: 345px) {
+  .brand {
+    gap: 6px;
+  }
+  .header .lang {
+    margin-right: 0;
+    padding-inline: 4px;
+  }
+  .brand svg {
+    width: 20px;
+  }
+}
+/* No pause button, so no room kept for it. */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .header > .wrap {
+    padding-right: var(--gutter);
+  }
+  .switch {
+    flex-basis: 100%;
+  }
+}
