@@ -1,4 +1,4 @@
-import { fbm, vnoise } from "../shared/math";
+import { fbm, hash2, vnoise } from "../shared/math";
 
 export type LonLat = [number, number];
 
@@ -38,6 +38,13 @@ export function terrain(lon: number, lat: number) {
   const sierras = Math.exp(-(((lon + 64.6) / 0.55) ** 2 + ((lat + 31.7) / 1.5) ** 2));
   const h = Math.exp(-Math.max(0, d) / 2.3) * 0.8 + sierras * 0.55 + fbm(lon * 1.3 + 40, lat * 1.3 + 40) * 0.45 - 0.12;
   return Math.max(0, Math.min(1, h));
+}
+
+/** Illustrative fire pattern: whether the dot at this point burns. */
+export function burns(lon: number, lat: number) {
+  if (lat <= -42) return false;
+  const dry = fbm(lon * 1.7 + 9, lat * 1.7 + 9, 3) + (lat > -34 ? 0.08 : 0);
+  return dry > 0.6 && hash2(lon * 3e3, lat * 3e3) > 0.35;
 }
 
 /** Resamples a polyline every `step` degrees with a slight natural wiggle. */

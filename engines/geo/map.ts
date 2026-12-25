@@ -1,9 +1,9 @@
 import { ARGENTINA } from "../rasters/argentina";
 import { mask } from "../rasters/mask";
 import { clear, fit, surface } from "../shared/canvas";
-import { clamp, fbm, hash2, mixRgb, rgba, smooth, TAU } from "../shared/math";
+import { clamp, hash2, mixRgb, rgba, smooth, TAU } from "../shared/math";
 import { Ticker, type Motion } from "../shared/ticker";
-import { densify, DETAIL_ZONES, RIVER_NAMES, RIVERS, terrain, type LonLat, type River } from "./geography";
+import { burns, densify, DETAIL_ZONES, RIVER_NAMES, RIVERS, terrain, type LonLat, type River } from "./geography";
 import { COLOR, isNarrow } from "./theme";
 
 export const isArgentina = mask(ARGENTINA);
@@ -107,9 +107,7 @@ export class ArgentinaMap {
       this.lon[i] = lon;
       this.lat[i] = lat;
       (fine ? this.detail : this.base)[Math.min(4, Math.floor(h * 5))].push(i);
-      if (fine || lat <= -42) continue;
-      const dry = fbm(lon * 1.7 + 9, lat * 1.7 + 9, 3) + (lat > -34 ? 0.08 : 0);
-      if (dry > 0.6 && hash2(lon * 3e3, lat * 3e3) > 0.35) this.hot.push(i);
+      if (!fine && burns(lon, lat)) this.hot.push(i);
     }
 
     for (const r of RIVER_NAMES) {

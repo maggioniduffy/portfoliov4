@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   redirects: async () => [
     { source: "/og-image.png", destination: "/og/en/welcome.png", permanent: true },
     { source: "/og_image_preview.svg", destination: "/og/en/welcome.png", permanent: true },
+    { source: "/apple-touch-icon.png", destination: "/apple-icon.png", permanent: true },
+    { source: "/android-chrome-:size(192|512)x:rest(.*).png", destination: "/icon-:size.png", permanent: true },
+    { source: "/favicon-:rest(16x16|32x32).png", destination: "/favicon.ico", permanent: true },
     { source: "/videos/kkapp.mp4", destination: "/software#kkapp", permanent: true },
     { source: "/videos/testimonial-kkapp.mp4", destination: "/software#kkapp", permanent: true },
     { source: "/videos/colchoncito.mp4", destination: "/software#colchoncito", permanent: true },
