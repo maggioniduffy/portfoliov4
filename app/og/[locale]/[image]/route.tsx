@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { CASE_STUDY_FACTS } from "@/content/projects";
 import { PAGES, SITE, type PageKey } from "@/content/site";
 import { routing, type Locale } from "@/i18n/routing";
-import { slabStack, stippledGlobe } from "@/lib/og-art";
+import { basinMap, fireMap, MAP, slabStack, stippledGlobe } from "@/lib/og-art";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -38,7 +38,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
           <div style={{ display: "flex", width: 600, height: 630, background: "#E6ECE3" }} />
           <div style={{ display: "flex", width: 600, height: 630, background: "#E3E9FF" }} />
           <Art src={stippledGlobe()} left={210} top={96} size={360} />
-          <Art src={slabStack()} left={745} top={86} size={380} />
+          <Art src={slabStack()} left={745} top={72} size={380} />
           <div style={{ position: "absolute", left: 56, top: 48, fontFamily: "Heading", fontSize: 40, letterSpacing: -1, color: "#1B2620" }}>{SITE.name}</div>
           <div style={{ position: "absolute", left: 56, bottom: 48, fontFamily: "Heading", fontSize: 92, letterSpacing: -3, color: "#1B2620" }}>{t("common.geospatial")}</div>
           <div style={{ position: "absolute", left: 656, bottom: 48, fontFamily: "Heading", fontSize: 92, letterSpacing: -3, color: "#101B4A" }}>{t("common.software")}</div>
@@ -60,11 +60,17 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: c.bg, fontFamily: "Body", position: "relative" }}>
-        <Art src={page === "software" ? slabStack() : stippledGlobe(true)} left={690} top={75} size={480} />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", width: 720, padding: "56px 0 56px 64px" }}>
-          <div style={{ fontFamily: "Heading", fontSize: 30, color: c.tag }}>{SITE.name}</div>
-          <div style={{ fontSize: 28, color: c.body, marginTop: 4 }}>{text.tag}</div>
-          <div style={{ fontFamily: "Heading", fontSize: text.title.length > 30 ? 76 : 104, lineHeight: 0.98, letterSpacing: -3, color: c.ink, marginTop: 24 }}>{text.title}</div>
+        {page === "fire-calendar" || page === "basin-explorer" ? (
+          <Art src={page === "fire-calendar" ? fireMap() : basinMap()} left={1200 - MAP.width} top={0} size={MAP.width} height={MAP.height} />
+        ) : (
+          <Art src={page === "software" ? slabStack() : stippledGlobe(true)} left={690} top={75} size={480} />
+        )}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 720, padding: "56px 0 56px 64px" }}>
+          <div style={{ fontFamily: "Heading", fontSize: 40, letterSpacing: -1, color: c.tag }}>{SITE.name}</div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 31, color: c.body }}>{text.tag[0].toUpperCase() + text.tag.slice(1)}</div>
+            <Title text={text.title} color={c.ink} />
+          </div>
         </div>
       </div>
     ),
@@ -72,7 +78,23 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   );
 }
 
-const Art = ({ src, left, top, size }: { src: string; left: number; top: number; size: number }) => (
+/** Each word is a box, split at the apostrophe: the renderer measures words with one too wide. */
+const Title = ({ text, color }: { text: string; color: string }) => {
+  const size = text.length > 30 ? 76 : text.length > 24 ? 90 : 108;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 592, columnGap: size * 0.15, marginTop: 16, fontFamily: "Heading", fontSize: size, lineHeight: 0.98, letterSpacing: -3, color }}>
+      {text.split(" ").map((word, i) => (
+        <div key={i} style={{ display: "flex" }}>
+          {word.split(/(’)/).map((part, k) => (
+            <span key={k} style={{ marginRight: part === "’" ? -6 : k === 2 ? 6 : 0 }}>{part}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Art = ({ src, left, top, size, height = size }: { src: string; left: number; top: number; size: number; height?: number }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={src} alt="" width={size} height={size} style={{ position: "absolute", left, top }} />
+  <img src={src} alt="" width={size} height={height} style={{ position: "absolute", left, top }} />
 );

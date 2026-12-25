@@ -25,7 +25,7 @@ The same routes under `/es` are in Spanish.
 
 ## Structure
 
-- `app/[locale]/`: the pages. `app/og/` draws the Open Graph images
+- `app/[locale]/`: the pages. `app/og/` draws the Open Graph images. `app/icon.svg` is the favicon; `node scripts/build-icons.mjs` makes the other sizes from it
 - `messages/`: all copy, English and Spanish
 - `content/`: links, stacks, roles, and where the map goes in each section
 - `components/`: shared parts, and the parts of each page

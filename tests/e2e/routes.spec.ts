@@ -82,3 +82,11 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("#kkapp h2")).toBeVisible();
   });
 });
+
+test("the page's icons and manifest exist", async ({ page, request }) => {
+  await page.goto("/es/geo");
+  const links = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').evaluateAll((all) => all.map((l) => (l as HTMLLinkElement).href));
+  expect(links).toHaveLength(4);
+  const manifest = await (await request.get("/site.webmanifest")).json();
+  for (const url of [...links, ...manifest.icons.map((i: { src: string }) => i.src)]) expect((await request.get(url)).status(), url).toBe(200);
+});

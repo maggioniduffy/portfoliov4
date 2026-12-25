@@ -23,6 +23,7 @@ export async function pageMetadata(page: PageKey): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title,
     description,
+    manifest: "/site.webmanifest",
     alternates: { canonical: url, languages: alternates(page) },
     openGraph: {
       title,
