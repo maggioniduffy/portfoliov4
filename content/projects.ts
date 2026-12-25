@@ -7,6 +7,7 @@ import flowsim from "@/public/projects/flowsim.webp";
 import kkFilters from "@/public/projects/kk-filters.webp";
 import kkMap from "@/public/projects/kk-map.webp";
 import kkSpot from "@/public/projects/kk-spot.webp";
+import rainfall from "@/public/projects/rainfall.webp";
 import thingtecaEn from "@/public/projects/thingteca-en.png";
 import thingtecaEs from "@/public/projects/thingteca-es.png";
 import type { CaseStudySlug } from "./site";
@@ -32,10 +33,10 @@ export interface GeoChapter {
 export const GEO_CHAPTERS: readonly GeoChapter[] = [
   { id: "intro" },
   { id: "neuquen" },
-  { id: "rainfall", href: both("https://clima-nqn-web.faustino-maggioni.workers.dev") },
+  { id: "rainfall", href: both("https://clima-nqn-web.faustino-maggioni.workers.dev"), image: rainfall },
   {
     id: "flowsim",
-    href: { en: "https://flowsim-five.vercel.app/viewer", es: "https://flowsim-five.vercel.app/viewer?lang=es" },
+    href: { en: "https://flowsim-five.vercel.app/viewer?lang=en", es: "https://flowsim-five.vercel.app/viewer?lang=es" },
     code: "https://github.com/maggioniduffy/flowsim",
     image: flowsim,
   },
