@@ -22,6 +22,7 @@ The same routes under `/es` are in Spanish.
 | 03 | Thingteca · Cosateca | Save-for-later app for links, files and notes: sorted by format, on a grid, list or canvas, usable without an account | [Live (EN)](https://thing.teca.plus) · [Live (ES)](https://cosa.teca.plus) |
 | 04 | KKApp | Collaborative public restroom finder with geospatial search, roles and moderation | [Live](https://kkapp.es/) · [Code](https://github.com/maggioniduffy/conpermiso) |
 | 05 | Colchoncito | Dual-currency (ARS/USD) personal finance tracker | [Live](https://colchoncito.vercel.app/) · [Code](https://github.com/maggioniduffy/colchoncito) |
+| 06 | Vivac | Trek planner: each day's route, climb, costs and gear on one page, shared by link without accounts | [Live](https://vivac.faustino-maggioni.workers.dev/example) |
 
 ## Structure
 

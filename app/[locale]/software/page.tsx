@@ -96,7 +96,7 @@ export default function SoftwarePage() {
             </div>
           </Chapter>
 
-          {(["thingteca", "colchoncito"] as const).map((id, i) => {
+          {(["thingteca", "colchoncito", "vivac"] as const).map((id, i) => {
             const project = P[id];
             return (
               <Chapter key={id} id={id}>
@@ -119,7 +119,7 @@ export default function SoftwarePage() {
           })}
 
           <Chapter id="maps">
-            <Label num="05">{t("maps.label")}</Label>
+            <Label num="06">{t("maps.label")}</Label>
             <Rule theme="software" />
             <h2>{t("maps.title")}</h2>
             <p>{t("maps.body")}</p>
@@ -135,7 +135,7 @@ export default function SoftwarePage() {
           </Chapter>
 
           <Chapter id="stack">
-            <Label num="06">{t("stack.label")}</Label>
+            <Label num="07">{t("stack.label")}</Label>
             <Rule theme="software" />
             <h2>{t("stack.title")}</h2>
             <Kit

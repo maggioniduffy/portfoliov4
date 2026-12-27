@@ -6,7 +6,7 @@ import { Circuit } from "./circuit";
 import { HALF, Shapes, SLAB, type ShapeName } from "./shapes";
 import { BLUE, INK, SLABS } from "./theme";
 
-export type SoftwareSceneId = "top" | "how" | "kkapp" | "thingteca" | "colchoncito" | "maps" | "career" | "stack" | "contact";
+export type SoftwareSceneId = "top" | "how" | "kkapp" | "thingteca" | "colchoncito" | "vivac" | "maps" | "career" | "stack" | "contact";
 
 export interface SoftwareScene {
   id: SoftwareSceneId;
@@ -90,6 +90,7 @@ export function mount(
         return ["kkapp", flat];
       case "thingteca":
       case "colchoncito":
+      case "vivac":
         return ["cover", flat];
       case "maps":
         return ["world", { ...flat, s: S * 0.94, cy: mob ? H * 0.26 : H * 0.5, a: 1 }];

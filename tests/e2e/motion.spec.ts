@@ -3,7 +3,7 @@ import { expect, frames, jump, scene, test } from "./helpers";
 
 const SECTIONS = {
   "/geo": ["intro", "neuquen", "rainfall", "flowsim", "basin", "cordoba", "fire", "other", "path", "tools", "contact"],
-  "/software": ["how", "kkapp", "thingteca", "colchoncito", "maps", "career", "stack", "contact"],
+  "/software": ["how", "kkapp", "thingteca", "colchoncito", "vivac", "maps", "career", "stack", "contact"],
 };
 
 for (const [path, ids] of Object.entries(SECTIONS)) {

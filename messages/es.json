@@ -208,6 +208,12 @@
       "body": "Un gestor de finanzas personales para Argentina, donde se maneja plata en dos monedas. Reemplaza la planilla.",
       "cta": "Abrir Colchoncito"
     },
+    "vivac": {
+      "label": "Travesías",
+      "title": "Vivac pone la travesía en un link.",
+      "body": "El recorrido de cada día, el desnivel, los costos y el equipo, en una página. Quien organiza dibuja los senderos sobre el mapa o importa un GPX; el resto abre el link, avisa si va y se anota con lo que lleva. Sin cuentas.",
+      "cta": "Abrir el viaje de ejemplo"
+    },
     "maps": {
       "label": "Geoespacial",
       "title": "También hago mapas.",
@@ -231,14 +237,16 @@
     "shots": {
       "kkapp": "Abrir KKApp",
       "thingteca": "Abrir Cosateca",
-      "colchoncito": "Abrir Colchoncito"
+      "colchoncito": "Abrir Colchoncito",
+      "vivac": "Abrir el viaje de ejemplo de Vivac"
     },
     "alt": {
       "kkFilters": "Filtros de KKApp por tipo y precio",
       "kkMap": "Mapa de KKApp con pines agrupados",
       "kkSpot": "Ficha de un baño en KKApp",
       "thingteca": "Portada de Cosateca: guardá lo que quieras, encontralo de nuevo",
-      "colchoncito": "Portada de Colchoncito: tus finanzas en pesos y dólares, sin planillas"
+      "colchoncito": "Portada de Colchoncito: tus finanzas en pesos y dólares, sin planillas",
+      "vivac": "Portada de Vivac: una montaña ilustrada con carpas y el resumen del viaje, 5 días y 38,9 km"
     },
     "stackGroups": {
       "frontend": "Frontend",
