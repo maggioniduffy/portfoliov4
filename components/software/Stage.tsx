@@ -18,7 +18,7 @@ export function Stage() {
           </span>
         ))}
       </a>
-      {(["thingteca", "colchoncito"] as const).map((id) => (
+      {(["thingteca", "colchoncito", "vivac"] as const).map((id) => (
         <a key={id} className={id} href={P[id].href[locale]} aria-label={t(id)}>
           <span className="cover">
             <Image src={P[id].image[locale]} alt="" sizes={COVER} />

@@ -208,6 +208,12 @@
       "body": "A personal finance tracker for Argentina, where people manage money in two currencies. It replaces the spreadsheet.",
       "cta": "Open Colchoncito"
     },
+    "vivac": {
+      "label": "Trekking",
+      "title": "Vivac puts the trek in one link.",
+      "body": "Each day’s route, climb, costs and gear, on one page. The planner draws trails on the map or imports a GPX; everyone else opens the link, says if they’re in and claims what they’ll bring. No accounts.",
+      "cta": "Open the sample trip"
+    },
     "maps": {
       "label": "Geospatial",
       "title": "I also build maps.",
@@ -231,14 +237,16 @@
     "shots": {
       "kkapp": "Open KKApp",
       "thingteca": "Open Thingteca",
-      "colchoncito": "Open Colchoncito"
+      "colchoncito": "Open Colchoncito",
+      "vivac": "Open Vivac’s sample trip"
     },
     "alt": {
       "kkFilters": "KKApp filters by type and price",
       "kkMap": "KKApp map with clustered pins",
       "kkSpot": "KKApp detail page for one restroom",
       "thingteca": "Thingteca cover: save anything, find it again",
-      "colchoncito": "Colchoncito cover: your finances in pesos and dollars, without spreadsheets"
+      "colchoncito": "Colchoncito cover: your finances in pesos and dollars, without spreadsheets",
+      "vivac": "Vivac header: an illustrated mountain with tents and the trip summary, 5 days and 38.9 km"
     },
     "stackGroups": {
       "frontend": "Frontend",

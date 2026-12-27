@@ -13,6 +13,8 @@ import kkSpot from "@/public/projects/kk-spot.webp";
 import rainfall from "@/public/projects/rainfall.webp";
 import thingtecaEn from "@/public/projects/thingteca-en.png";
 import thingtecaEs from "@/public/projects/thingteca-es.png";
+import vivacEn from "@/public/projects/vivac-en.webp";
+import vivacEs from "@/public/projects/vivac-es.webp";
 import type { CaseStudySlug } from "./site";
 import type { GeoChapterId } from "./views";
 
@@ -76,7 +78,7 @@ export const GEO_TOOLS = {
 
 /* ---- Software portfolio ---- */
 
-export type SoftwareProjectId = "kkapp" | "thingteca" | "colchoncito";
+export type SoftwareProjectId = "kkapp" | "thingteca" | "colchoncito" | "vivac";
 
 export const SOFTWARE_PROJECTS = {
   kkapp: {
@@ -98,6 +100,12 @@ export const SOFTWARE_PROJECTS = {
     code: "https://github.com/maggioniduffy/colchoncito",
     image: { en: colchoncitoEn, es: colchoncitoEs },
     stack: ["Next.js", "TypeScript", "Google Auth", "Vercel"],
+  },
+  vivac: {
+    // The sample trip: it shows the whole product and saves nothing.
+    href: both("https://vivac.faustino-maggioni.workers.dev/example"),
+    image: { en: vivacEn, es: vivacEs },
+    stack: ["JavaScript", "MapLibre GL", "Cloudflare Workers", "D1 (SQLite)"],
   },
 } as const;
 
